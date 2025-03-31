@@ -1,29 +1,39 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGlobeAmericas, FaMicrochip, FaChartLine, FaHeadset, FaQuoteLeft } from 'react-icons/fa';
+import { FaGlobeAmericas, FaShieldAlt, FaClock, FaCheckCircle, FaTools, FaRegListAlt, FaQuoteLeft } from 'react-icons/fa';
 import './WhyChooseUs.css';
 
 const WhyChooseUs = () => {
   const differentiators = [
     {
       icon: <FaGlobeAmericas size={40} />,
-      title: 'Global Reach, Local Expertise',
-      description: 'Access to manufacturers in 50+ countries.'
+      title: 'Access Trusted Suppliers',
+      description: 'Every partner in our network is carefully vetted to ensure they meet high industry standards.'
     },
     {
-      icon: <FaMicrochip size={40} />,
-      title: 'Tech-Driven Efficiency',
-      description: 'Our platform uses AI to match you with the best suppliers.'
+      icon: <FaShieldAlt size={40} />,
+      title: 'Cost Savings',
+      description: 'Benefit from our strong supplier relationships and secure better pricing than direct negotiations.'
     },
     {
-      icon: <FaChartLine size={40} />,
-      title: 'Transparent Process',
-      description: 'Real-time updates on your sourcing journey.'
+      icon: <FaClock size={40} />,
+      title: 'Fast Response',
+      description: 'Upload your drawings and get a detailed response in less than 24 hours.'
     },
     {
-      icon: <FaHeadset size={40} />,
-      title: 'Dedicated Support',
-      description: 'A team of experts to guide you every step of the way.'
+      icon: <FaCheckCircle size={40} />,
+      title: 'Quality Assurance',
+      description: 'Access on-demand third-party quality audits to ensure consistent, reliable products.'
+    },
+    {
+      icon: <FaTools size={40} />,
+      title: 'Simplified Sourcing',
+      description: 'We help you throughout the entire sourcing process, from connecting you with the right suppliers to securing the best price and tracking deliveries.'
+    },
+    {
+      icon: <FaRegListAlt size={40} />,
+      title: 'Track Delivery',
+      description: 'Get delivery updates at your fingertips.'
     }
   ];
 
@@ -37,9 +47,15 @@ const WhyChooseUs = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Why SourcingFalcon?</h2>
+          <h2 className="section-title">Why Choose SourcingFalcon?</h2>
           <p className="section-subtitle">
-            We combine technological innovation with industry expertise to transform your supply chain
+            Reliable Sourcing Without the Risk
+          </p>
+          <p className="section-description">
+            Navigating global sourcing can be overwhelming, especially with the uncertainty of online marketplaces. Many listings look promising but don't always reflect reality. We take the guesswork out of sourcing by connecting you with trusted and verified suppliers in India, Vietnam, and China—ensuring quality, reliability, and real cost savings.
+          </p>
+          <p className="section-description">
+            With our deep supplier relationships and on-ground third party inspections, you get more than just competitive pricing—you get total peace of mind.
           </p>
         </motion.div>
 

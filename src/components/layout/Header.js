@@ -3,15 +3,28 @@ import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa';
 import './Header.css';
 
-// Temporary logo placeholder
+// Custom falcon logo SVG
 const tempLogo = (
   <div className="logo-container">
     <div className="logo-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" strokeWidth="2" className="logo-svg">
-        <path d="M13 16.24h9c0-1.7-.85-2.77-2-3.4.5-1.78-.48-3.43-2-3.62.15-1.7-.7-3.08-2-3.32v.1c-1-.63-2.16-.96-3.35-.96-1.1 0-2.17.25-3.1.71" />
-        <path d="M13 19.33l-3 1.33v-7.66l3-1.33v7.66z" />
-        <path d="M13 13.11l-3-1.33 3-1.33 3 1.33-3 1.33z" />
-        <path d="M9.67 8.33L13 9.67v-7.66l-3-1.33v7.66zM9.45 8.45L6 6.67v7.66l3 1.33v-7.66" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" strokeWidth="1.5" className="logo-svg">
+        {/* Gear (representing machining) */}
+        <circle cx="12" cy="12" r="8" fill="none" stroke="#1E3A8A" strokeWidth="0.75" />
+        <circle cx="12" cy="12" r="2" fill="#1E3A8A" />
+        <path d="M12 4 L12 6" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M12 18 L12 20" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M4 12 L6 12" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M18 12 L20 12" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M6.34 6.34 L7.76 7.76" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M16.24 16.24 L17.66 17.66" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M6.34 17.66 L7.76 16.24" stroke="#1E3A8A" strokeWidth="1.5" />
+        <path d="M16.24 7.76 L17.66 6.34" stroke="#1E3A8A" strokeWidth="1.5" />
+        
+        {/* Falcon silhouette */}
+        <path d="M9 9 C9 9 10 8 12 8 C14 8 15 9 15 9" stroke="#1E3A8A" strokeWidth="1.2" fill="none" />
+        <path d="M8 10 C8 10 10 13 12 13 C14 13 16 10 16 10" stroke="#1E3A8A" strokeWidth="1.2" fill="none" />
+        <path d="M12 13 L12 15" stroke="#1E3A8A" strokeWidth="1.2" />
+        <path d="M10 15 L14 15" stroke="#1E3A8A" strokeWidth="1.2" />
       </svg>
     </div>
     <span className="logo-text">SourcingFalcon</span>

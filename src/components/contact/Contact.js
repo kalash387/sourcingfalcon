@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaLinkedinIn, FaTwitter, FaCloudUploadAlt } from 'react-icons/fa';
 import './Contact.css';
 
 const Contact = () => {
@@ -42,9 +42,9 @@ const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Get in Touch</h2>
+          <h2 className="section-title">Start Sourcing With Confidence</h2>
           <p className="section-subtitle">
-            Have questions about our services? Reach out to our team
+            Upload your drawings today and receive a response within 24 hours. Let's build a smarter, more efficient supply chain together.
           </p>
         </motion.div>
 
@@ -89,13 +89,10 @@ const Contact = () => {
                   <FaMapMarkerAlt size={20} />
                 </div>
                 <div>
-                  <h4 className="contact-item-title">Address</h4>
-                  <address className="contact-address">
-                    123 Innovation Way<br />
-                    Tech Hub, Suite 500<br />
-                    Vancouver, BC V6C 3E8<br />
-                    Canada
-                  </address>
+                  <h4 className="contact-item-title">Headquarters</h4>
+                  <p className="contact-address">
+                    Toronto, Canada
+                  </p>
                 </div>
               </div>
             </div>
@@ -186,12 +183,25 @@ const Contact = () => {
                 ></textarea>
               </div>
               
+              <div className="form-group file-upload">
+                <label className="form-label file-label">
+                  <FaCloudUploadAlt size={20} style={{ marginRight: '8px' }} />
+                  Upload Drawings (optional)
+                </label>
+                <input
+                  type="file"
+                  multiple
+                  className="file-input"
+                />
+                <p className="file-help-text">Max file size: 10MB. Supported formats: PDF, DXF, DWG, STEP</p>
+              </div>
+              
               <div className="form-submit">
                 <button 
                   type="submit" 
                   className="submit-button"
                 >
-                  Send Message
+                  Get Your RFQ For Free
                 </button>
               </div>
             </form>

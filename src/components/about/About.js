@@ -16,11 +16,10 @@ const About = () => {
         >
           <h2 className="section-title">Who We Are</h2>
           <p className="section-description">
-            SourcingFalcon is a tech-driven platform that connects businesses with reliable global manufacturers. 
-            We specialize in streamlining the sourcing process, ensuring quality, and delivering on time—every time.
+            We specialize in connecting buyers with trusted suppliers across India, Vietnam, and the Philippines, providing reliable and cost-effective sourcing solutions for machining parts. Our mission is to help businesses achieve cost savings and peace of mind through our end-to-end sourcing services.
           </p>
           <p className="section-subtitle">
-            Our mission is to empower businesses with efficient, transparent, and innovative sourcing solutions
+            With our network of verified suppliers, we handle every aspect of the sourcing process. From DFM consulting to optimize your designs for production, to RFQ management that delivers fast and transparent quotes, we ensure you get the best pricing and terms. We also manage purchase order processing, quality assurance with third-party audits, and delivery tracking—all at your fingertips.
           </p>
         </motion.div>
 
@@ -73,8 +72,7 @@ const About = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <p className="team-description">
-            Our team of industry experts brings decades of combined experience in global manufacturing, 
-            logistics, and quality control, ensuring your products are sourced with the highest standards.
+            We make sourcing easy, efficient, and risk-free, ensuring a seamless procurement process from RFQ to Delivery.
           </p>
         </motion.div>
       </div>

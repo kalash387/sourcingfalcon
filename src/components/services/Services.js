@@ -1,29 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaSearch, FaClipboardCheck, FaTruck, FaIndustry, FaArrowRight } from 'react-icons/fa';
+import { FaTools, FaFileInvoiceDollar, FaClipboardCheck, FaTruck, FaSearchLocation, FaFileContract, FaShip } from 'react-icons/fa';
 import './Services.css';
 
 const Services = () => {
   const services = [
     {
-      icon: <FaSearch size={36} />,
-      title: 'Product Sourcing',
-      description: 'Find the best manufacturers for your products, anywhere in the world. We connect you with reliable partners.'
+      icon: <FaTools size={36} />,
+      title: 'Design for Manufacturing (DFM) Consulting',
+      description: 'Before production begins, our experts work with your team to optimize designs for cost-effective manufacturing, ensuring efficiency without compromising quality.'
+    },
+    {
+      icon: <FaFileInvoiceDollar size={36} />,
+      title: 'Competitive quoting against your RFQ',
+      description: 'We source competitive quotes from our trusted supplier network, ensuring that you receive the best pricing and terms without the back-and-forth.'
     },
     {
       icon: <FaClipboardCheck size={36} />,
-      title: 'Quality Assurance',
-      description: 'Rigorous quality checks to meet your specifications. We ensure your products meet all standards and requirements.'
+      title: 'PO Processing & Order submission',
+      description: 'Once you approve a supplier, we handle the purchase order process, ensuring accurate documentation and smooth transactions.'
     },
     {
       icon: <FaTruck size={36} />,
-      title: 'Supply Chain Management',
-      description: 'End-to-end solutions for seamless logistics. Optimize your entire supply chain for maximum efficiency.'
+      title: 'Delivery Tracking & Supply Chain Visibility',
+      description: 'Gain real-time updates on order status, so you\'re never left wondering where your shipment is.'
     },
     {
-      icon: <FaIndustry size={36} />,
-      title: 'Custom Manufacturing',
-      description: 'Tailored production to bring your ideas to life. Turn your concepts into reality with our manufacturing expertise.'
+      icon: <FaSearchLocation size={36} />,
+      title: 'In-Factory Quality Inspections',
+      description: 'We provide on demand on site inspections, ensuring compliance with your quality standards.'
+    },
+    {
+      icon: <FaFileContract size={36} />,
+      title: 'Legal & Shipment Paperwork',
+      description: 'We take care of all export documentation, compliance checks, and certifications, so your shipments move smoothly through international borders.'
+    },
+    {
+      icon: <FaShip size={36} />,
+      title: 'Customs & Brokerage Services',
+      description: 'From customs clearance to final-mile delivery, we manage the entire import process, helping you avoid unexpected delays and hidden fees.'
     }
   ];
 
@@ -60,11 +75,6 @@ const Services = () => {
               <p className="service-description">
                 {service.description}
               </p>
-              <div className="service-link">
-                <a href="#contact" className="learn-more">
-                  Learn More <FaArrowRight className="arrow-icon" />
-                </a>
-              </div>
             </motion.div>
           ))}
         </div>
@@ -77,7 +87,7 @@ const Services = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <a href="#contact" className="btn-primary service-button">
-            Ready to Get Started? Let's Talk
+            Start Sourcing With Confidence
           </a>
         </motion.div>
       </div>

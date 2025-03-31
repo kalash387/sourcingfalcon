@@ -211,15 +211,14 @@ const Hero = () => {
           >
             SourcingFalcon
             <br />
-            Global Product Sourcing Excellence
+            Your trusted sourcing partner for machining parts.
           </motion.h1>
           
           <motion.p 
             className="hero-subtitle"
             variants={itemVariants}
           >
-            We deliver speed, precision, and strength to your supply chain with cutting-edge technology
-            and unmatched expertise in global manufacturing solutions.
+            Simplify your sourcing, amplify your savings. With our trusted network of suppliers, we offer reliable, cost-effective sourcing for your machining components, backed by our strong channel partnerships and service expertise.
           </motion.p>
           
           <motion.div
