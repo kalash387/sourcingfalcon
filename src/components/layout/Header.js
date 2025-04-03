@@ -71,7 +71,7 @@ const Header = () => {
           <a href="#why-choose-us" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('why-choose-us');}}>Why Choose Us</a>
           <a href="#schedule-meeting" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('schedule-meeting');}}>Schedule</a>
           <a href="#contact" className="nav-link nav-link-cta" onClick={(e) => {e.preventDefault(); scrollToSection('contact');}}>
-            Contact Us <FaArrowRight style={{ marginLeft: '5px', fontSize: '0.8rem' }} />
+            Book an RFQ call <FaArrowRight style={{ marginLeft: '5px', fontSize: '0.8rem' }} />
           </a>
         </nav>
       </div>
