@@ -520,8 +520,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="contact-item-title">Phone</h4>
-                  <a href="tel:+18007687723" className="contact-link">
-                    +1-800-SOURCE
+                  <a href="tel:+12266008418" className="contact-link">
+                  +1 (226)-600-8418
                   </a>
                 </div>
               </div>
@@ -539,7 +539,7 @@ const Contact = () => {
               </div>
             </div>
             
-            <div className="social-connect">
+            {/* <div className="social-connect">
               <h4 className="social-title">Connect With Us</h4>
               <div className="social-links">
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
@@ -549,7 +549,7 @@ const Contact = () => {
                   <FaTwitter size={24} />
                 </a>
               </div>
-            </div>
+            </div> */}
           </motion.div>
         </div>
       </div>

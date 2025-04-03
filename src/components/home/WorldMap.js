@@ -46,7 +46,7 @@ const WorldMap = () => {
     },
     {
       id: "China",
-      name: "Manila",
+      name: "Shenzhen",
       label: "SourcingFalcon China",
       coordinates: [104.1954, 35.8617],
       type: "Regional Office",

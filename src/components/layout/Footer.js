@@ -64,51 +64,51 @@ const Footer = () => {
               Your trusted sourcing partner for machining parts, connecting buyers with verified suppliers
               in India, Vietnam, and the China to simplify sourcing and amplify savings.
             </p>
-            <div className="social-links">
+            {/* <div className="social-links">
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
                 <FaLinkedinIn size={20} />
               </a>
               <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link">
                 <FaTwitter size={20} />
               </a>
-            </div>
+            </div> */}
           </div>
           
           {/* Quick Links */}
           <div className="footer-col">
             <h3 className="footer-heading">Quick Links</h3>
             <ul className="footer-links">
-              <li>
-                <Link to="/" className="footer-link">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="#about" className="footer-link">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="#services" className="footer-link">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="#why-choose-us" className="footer-link">
-                  Why Choose Us
-                </Link>
-              </li>
-              <li>
-                <Link to="#schedule-meeting" className="footer-link">
-                  Schedule a Meeting
-                </Link>
-              </li>
-              <li>
-                <Link to="#contact" className="footer-link">
-                  Contact
-                </Link>
-              </li>
-            </ul>
+  <li>
+    <a href="#home" className="footer-link">
+      Home
+    </a>
+  </li>
+  <li>
+    <a href="#about" className="footer-link">
+      About Us
+    </a>
+  </li>
+  <li>
+    <a href="#services" className="footer-link">
+      Services
+    </a>
+  </li>
+  <li>
+    <a href="#why-choose-us" className="footer-link">
+      Why Choose Us
+    </a>
+  </li>
+  <li>
+    <a href="#schedule-meeting" className="footer-link">
+      Schedule a Meeting
+    </a>
+  </li>
+  <li>
+    <a href="#contact" className="footer-link">
+      Contact
+    </a>
+  </li>
+</ul>
           </div>
           
           {/* Newsletter */}
@@ -141,7 +141,7 @@ const Footer = () => {
         
         {/* Copyright and Legal */}
         <div className="footer-bottom">
-          <p className="copyright-text">&copy; 2024 SourcingFalcon. All rights reserved.</p>
+          <p className="copyright-text">&copy; 2025 SourcingFalcon. All rights reserved.</p>
           <div className="legal-links">
             <Link to="/privacy-policy" className="legal-link">
               Privacy Policy
