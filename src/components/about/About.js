@@ -14,7 +14,7 @@ const About = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Who We Are</h2>
+          <h2 className="section-title-services">Who We Are</h2>
           <p className="section-description">
             We specialize in connecting buyers with trusted suppliers across India, Vietnam, and the Philippines, providing reliable and cost-effective sourcing solutions for machining parts. Our mission is to help businesses achieve cost savings and peace of mind through our end-to-end sourcing services.
           </p>

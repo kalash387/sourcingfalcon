@@ -65,7 +65,7 @@ const WorldMap = () => {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h2 className="section-title">Global Network</h2>
+          <h2 className="section-title-services">Global Network</h2>
           <div className="title-underline"></div>
           <p className="section-subtitle">Strategic locations providing comprehensive solutions worldwide</p>
         </motion.div>

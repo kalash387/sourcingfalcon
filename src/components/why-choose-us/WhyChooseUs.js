@@ -47,7 +47,7 @@ const WhyChooseUs = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Why Choose SourcingFalcon?</h2>
+          <h2 className="section-title-services">Why Choose SourcingFalcon?</h2>
           <p className="section-subtitle">
             Reliable Sourcing Without the Risk
           </p>

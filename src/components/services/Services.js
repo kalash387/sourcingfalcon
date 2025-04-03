@@ -52,7 +52,7 @@ const Services = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Our Services</h2>
+          <h2 className="section-title-services">Our Services</h2>
           <p className="section-subtitle">
             Comprehensive solutions to streamline your manufacturing and sourcing needs
           </p>
