@@ -62,7 +62,7 @@ const Footer = () => {
             </Link>
             <p className="footer-about-text">
               Your trusted sourcing partner for machining parts, connecting buyers with verified suppliers
-              in India, Vietnam, and the Philippines to simplify sourcing and amplify savings.
+              in India, Vietnam, and the China to simplify sourcing and amplify savings.
             </p>
             <div className="social-links">
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">

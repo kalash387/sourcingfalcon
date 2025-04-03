@@ -1,305 +1,166 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useAnimation, useInView } from 'framer-motion';
-import { FaChartLine, FaCalendarCheck, FaCheckCircle, FaArrowRight, FaGlobeAsia, FaIndustry, FaShip, FaCodeBranch } from 'react-icons/fa';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FaArrowRight } from 'react-icons/fa';
 import './Hero.css';
 
 const Hero = () => {
-  const controls = useAnimation();
-  const heroRef = useRef(null);
-  const isInView = useInView(heroRef, { once: true, amount: 0.2 });
-  
-  useEffect(() => {
-    if (isInView) {
-      controls.start('visible');
-    }
-  }, [controls, isInView]);
-  
-  // Advanced animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  };
-  
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
-  };
-
   return (
-    <section className="hero-section" id="home" ref={heroRef}>
-      {/* Enhanced Background Elements */}
-      <div className="hero-background">
-        {/* Background gradient and grid are handled by CSS */}
-      </div>
-      
-      {/* Enhanced Symmetrical Particle Elements */}
-      <div className="particles-container">
-        {Array.from({ length: 40 }).map((_, index) => (
-          <motion.div
-            key={index}
-            className="particle"
-            initial={{ 
-              x: Math.random() * 120 - 60 + "%", 
-              y: Math.random() * 120 - 60 + "%",
-              opacity: 0,
-              scale: Math.random() * 0.7 + 0.3
-            }}
-            animate={{ 
-              x: [Math.random() * 120 - 60 + "%", Math.random() * 120 - 60 + "%"],
-              y: [Math.random() * 120 - 60 + "%", Math.random() * 120 - 60 + "%"],
-            }}
-            transition={{ 
-              repeat: Infinity, 
-              repeatType: "reverse", 
-              duration: Math.random() * 25 + 15
-            }}
-            style={{
-              width: Math.random() * 15 + 5 + "px",
-              height: Math.random() * 15 + 5 + "px",
-              borderRadius: "50%",
-              background: `rgba(${Math.floor(Math.random() * 100 + 150)}, ${Math.floor(Math.random() * 100 + 150)}, ${Math.floor(Math.random() * 100 + 150)}, ${Math.random() * 0.4 + 0.15})`,
-              filter: "blur(3px)",
-              "--travel-x": Math.random() * 200 - 100 + "px",
-              "--travel-y": Math.random() * 200 - 100 + "px",
-              "--opacity": Math.random() * 0.5 + 0.3
-            }}
-          />
-        ))}
-      </div>
-      
-      {/* Balanced Tech Elements */}
-      <div className="tech-elements">
-        {/* Left side elements */}
-        <div className="tech-element left-tech">
-          <FaGlobeAsia className="tech-icon" />
-        </div>
-        <div className="tech-element left-tech-2">
-          <FaShip className="tech-icon" />
-        </div>
-        <div className="tech-element left-tech-3">
-          <div className="circuit-board"></div>
-        </div>
-        
-        {/* Right side elements */}
-        <div className="tech-element right-tech">
-          <FaIndustry className="tech-icon" />
-        </div>
-        <div className="tech-element right-tech-2">
-          <FaCodeBranch className="tech-icon" />
-        </div>
-        <div className="tech-element right-tech-3">
-          <div className="data-flow"></div>
-        </div>
-      </div>
-      
-      {/* Grid lines - symmetrical on both sides */}
-      <div className="grid-lines">
-        <div className="grid-line horizontal-top"></div>
-        <div className="grid-line horizontal-bottom"></div>
-        <div className="grid-line vertical-left"></div>
-        <div className="grid-line vertical-right"></div>
-      </div>
-      
-      {/* Enhanced Falcon Silhouette Background - centered */}
-      <motion.div 
-        className="falcon-background"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 0.18, scale: 1 }}
-        transition={{ duration: 2, ease: "easeOut" }}
-      >
-        <svg 
-          className="falcon-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.5"
-        >
-          <path d="M13 16.24h9c0-1.7-.85-2.77-2-3.4.5-1.78-.48-3.43-2-3.62.15-1.7-.7-3.08-2-3.32v.1c-1-.63-2.16-.96-3.35-.96-1.1 0-2.17.25-3.1.71" />
-          <path d="M13 19.33l-3 1.33v-7.66l3-1.33v7.66z" />
-          <path d="M13 13.11l-3-1.33 3-1.33 3 1.33-3 1.33z" />
-          <path d="M9.67 8.33L13 9.67v-7.66l-3-1.33v7.66zM9.45 8.45L6 6.67v7.66l3 1.33v-7.66" />
-        </svg>
-      </motion.div>
-      
-      {/* Floating 3D Elements - balanced on both sides */}
-      <div className="floating-3d-container">
-        {/* Left side cubes */}
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div 
-            key={`left-cube-${index}`}
-            className="floating-3d-element floating-cube"
-            style={{
-              left: `${Math.random() * 30 + 5}%`,
-              top: `${Math.random() * 80 + 10}%`,
-              "--travel-x": `${Math.random() * 80 - 40}px`,
-              "--travel-y": `${Math.random() * 80 - 40}px`,
-              "--travel-z": `${Math.random() * 80 - 40}px`,
-              animationDelay: `${index * 2}s`
-            }}
-          ></div>
-        ))}
-        
-        {/* Right side cubes */}
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div 
-            key={`right-cube-${index}`}
-            className="floating-3d-element floating-cube"
-            style={{
-              left: `${Math.random() * 30 + 65}%`,
-              top: `${Math.random() * 80 + 10}%`,
-              "--travel-x": `${Math.random() * 80 - 40}px`,
-              "--travel-y": `${Math.random() * 80 - 40}px`,
-              "--travel-z": `${Math.random() * 80 - 40}px`,
-              animationDelay: `${index * 2 + 1}s`
-            }}
-          ></div>
-        ))}
-        
-        {/* Left side spheres */}
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div 
-            key={`left-sphere-${index}`}
-            className="floating-3d-element floating-sphere"
-            style={{
-              left: `${Math.random() * 30 + 5}%`,
-              top: `${Math.random() * 80 + 10}%`,
-              "--travel-x": `${Math.random() * 80 - 40}px`,
-              "--travel-y": `${Math.random() * 80 - 40}px`,
-              "--travel-z": `${Math.random() * 80 - 40}px`,
-              animationDelay: `${index * 2 + 2}s`
-            }}
-          ></div>
-        ))}
-        
-        {/* Right side spheres */}
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div 
-            key={`right-sphere-${index}`}
-            className="floating-3d-element floating-sphere"
-            style={{
-              left: `${Math.random() * 30 + 65}%`,
-              top: `${Math.random() * 80 + 10}%`,
-              "--travel-x": `${Math.random() * 80 - 40}px`,
-              "--travel-y": `${Math.random() * 80 - 40}px`,
-              "--travel-z": `${Math.random() * 80 - 40}px`,
-              animationDelay: `${index * 2 + 3}s`
-            }}
-          ></div>
-        ))}
-      </div>
-      
-      <div className="container hero-container">
-        <motion.div 
+    <section className="hero-section" id="home">
+      <div className="hero-gradient-bg"></div>
+
+      <div className="container">
+        <motion.div
           className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate={controls}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
         >
-          <motion.h1 
+          <motion.span
+            className="hero-badge"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            Simplify your sourcing, Amplify your savings!
+          </motion.span>
+
+          <motion.h1
             className="hero-title"
-            variants={itemVariants}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
           >
-            SourcingFalcon
-            <br />
-            Your trusted sourcing partner for machining parts.
+            Your Strategic Partner <br />
+            <span className="text-gradient">For Machining Parts</span>
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             className="hero-subtitle"
-            variants={itemVariants}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            Simplify your sourcing, amplify your savings. With our trusted network of suppliers, we offer reliable, cost-effective sourcing for your machining components, backed by our strong channel partnerships and service expertise.
+            Connecting you with trusted suppliers in India, Vietnam, and China.
+            Get quality machining parts at competitive prices.
           </motion.p>
-          
+
           <motion.div
-            className="hero-cta"
-            variants={itemVariants}
+            className="hero-buttons"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <button className="hero-button">
-              Get Your RFQ For Free <FaArrowRight style={{ marginLeft: '10px' }} />
-            </button>
+            <a href="#contact" className="hero-button primary">
+              Get a Free Quote <FaArrowRight />
+            </a>
+            <a href="#services" className="hero-button secondary">
+              Our Services
+            </a>
           </motion.div>
-          
-          {/* Enhanced Trust Signals */}
-          <motion.div 
-            className="trust-signals"
-            variants={itemVariants}
-          >
-            <motion.div 
-              className="trust-signal-item"
-              whileHover={{ scale: 1.05, y: -5 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="trust-signal-icon">
-                <FaChartLine size={28} />
-              </div>
-              <p className="trust-signal-text">100+ Global Partners</p>
-            </motion.div>
-            
-            <motion.div 
-              className="trust-signal-item"
-              whileHover={{ scale: 1.05, y: -5 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="trust-signal-icon">
-                <FaCalendarCheck size={28} />
-              </div>
-              <p className="trust-signal-text">10+ Years Experience</p>
-            </motion.div>
-            
-            <motion.div 
-              className="trust-signal-item"
-              whileHover={{ scale: 1.05, y: -5 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="trust-signal-icon">
-                <FaCheckCircle size={28} />
-              </div>
-              <p className="trust-signal-text">500+ Successful Projects</p>
-            </motion.div>
-          </motion.div>
-          
-          {/* Tech decorations - symmetrical placement */}
-          <div className="tech-decoration left-dots">
-            <div className="tech-decoration-dots">
-              {Array.from({ length: 10 }).map((_, index) => (
-                <div key={`left-dot-${index}`} className="tech-dot" style={{ 
-                  animationDelay: `${index * 0.2}s`,
-                  left: `${25 + Math.cos(index * (Math.PI / 5)) * 25}px`,
-                  top: `${25 + Math.sin(index * (Math.PI / 5)) * 25}px`
-                }}></div>
-              ))}
-            </div>
-          </div>
-          
-          <div className="tech-decoration right-dots">
-            <div className="tech-decoration-dots">
-              {Array.from({ length: 10 }).map((_, index) => (
-                <div key={`right-dot-${index}`} className="tech-dot" style={{ 
-                  animationDelay: `${index * 0.2}s`,
-                  left: `${25 + Math.cos(index * (Math.PI / 5)) * 25}px`,
-                  top: `${25 + Math.sin(index * (Math.PI / 5)) * 25}px`
-                }}></div>
-              ))}
-            </div>
-          </div>
+        </motion.div>
+
+        <motion.div
+          className="hero-decoration"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.6 }}
+        >
+          <div className="geometric-shape shape-1"></div>
+          <div className="geometric-shape shape-2"></div>
+          <div className="geometric-shape shape-3"></div>
         </motion.div>
       </div>
-      
-      {/* Scroll indicator */}
-      <div className="scroll-indicator">
-        <p className="scroll-indicator-text">Scroll Down</p>
-        <div className="scroll-indicator-arrow"></div>
+
+      <div className="hero-divider">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none">
+  {/* Definitions for gradients and filters */}
+  <defs>
+    {/* Main background gradient */}
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#0a1930" stopOpacity="1" />
+      <stop offset="50%" stopColor="#0f2e5a" stopOpacity="1" />
+      <stop offset="100%" stopColor="#0a1930" stopOpacity="1" />
+    </linearGradient>
+    
+    {/* Accent gradient for detail elements */}
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#4a6fa5" stopOpacity="0.2" />
+      <stop offset="50%" stopColor="#8babd3" stopOpacity="0.4" />
+      <stop offset="100%" stopColor="#4a6fa5" stopOpacity="0.2" />
+    </linearGradient>
+    
+    {/* Subtle shine effect */}
+    <linearGradient id="shineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+      <stop offset="50%" stopColor="#ffffff" stopOpacity="0.1" />
+      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+    </linearGradient>
+    
+    {/* Glow filter for star elements */}
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  {/* Background layer with subtle cosmic texture */}
+  <rect x="0" y="0" width="1200" height="200" fill="url(#bgGradient)" />
+  
+  {/* Nebula-like cloud effects */}
+  <path d="M0,100 Q300,50 600,120 T1200,80 V200 H0 Z" 
+        fill="#122b4e" opacity="0.3" />
+  <path d="M0,120 Q400,70 700,140 T1200,100 V200 H0 Z" 
+        fill="#1d3c66" opacity="0.2" />
+  
+  {/* Primary waves with flowing effect */}
+  <path d="M0,80 
+         C150,40 300,120 450,90 
+         C600,60 750,110 900,70 
+         C1050,30 1150,100 1200,80 
+         L1200,200 L0,200 Z" 
+        fill="#0d2448" opacity="0.9" />
+        
+  <path d="M0,100 
+         C200,80 350,130 500,100 
+         C650,70 800,120 950,90 
+         C1100,60 1150,110 1200,100 
+         L1200,200 L0,200 Z" 
+        fill="#183860" opacity="0.8" />
+  
+  {/* Accent layer with shine */}
+  <path d="M0,130 
+         C180,110 300,150 500,120 
+         C700,90 900,140 1200,110 
+         L1200,200 L0,200 Z" 
+        fill="url(#accentGradient)" />
+  
+  <path d="M0,150 
+         C250,140 400,160 600,140 
+         C800,120 1000,150 1200,130 
+         L1200,200 L0,200 Z" 
+        fill="url(#shineGradient)" />
+        
+  {/* Subtle star dots */}
+  <g filter="url(#glow)">
+    <circle cx="100" cy="40" r="1" fill="#ffffff" opacity="0.8" />
+    <circle cx="400" cy="30" r="1.2" fill="#ffffff" opacity="0.7" />
+    <circle cx="700" cy="50" r="1" fill="#ffffff" opacity="0.9" />
+    <circle cx="900" cy="25" r="1.5" fill="#ffffff" opacity="0.8" />
+    <circle cx="1100" cy="45" r="1" fill="#ffffff" opacity="0.7" />
+    <circle cx="230" cy="60" r="1" fill="#ffffff" opacity="0.6" />
+    <circle cx="550" cy="25" r="1.3" fill="#ffffff" opacity="0.8" />
+    <circle cx="820" cy="70" r="1" fill="#ffffff" opacity="0.7" />
+    <circle cx="1050" cy="35" r="1.2" fill="#ffffff" opacity="0.9" />
+    <circle cx="330" cy="45" r="1" fill="#ffffff" opacity="0.8" />
+    <circle cx="650" cy="55" r="1.4" fill="#ffffff" opacity="0.7" />
+    <circle cx="950" cy="40" r="1.1" fill="#ffffff" opacity="0.8" />
+  </g>
+  
+  {/* Constellation line accents */}
+  <path d="M100,40 L230,60 L330,45 L400,30" stroke="#ffffff" strokeWidth="0.3" opacity="0.3" />
+  <path d="M550,25 L650,55 L700,50 L820,70" stroke="#ffffff" strokeWidth="0.3" opacity="0.3" />
+  <path d="M900,25 L950,40 L1050,35 L1100,45" stroke="#ffffff" strokeWidth="0.3" opacity="0.3" />
+</svg>
       </div>
     </section>
   );

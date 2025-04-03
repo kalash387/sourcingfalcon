@@ -13,7 +13,7 @@
   margin-bottom: 40px;
 }
 
-.section-title {
+.section-title-contact {
   font-size: 2.5rem !important;
   color: black;
   margin-bottom: 20px !important;
@@ -21,9 +21,9 @@
   line-height: 1.2 !important;
 }
 
-.section-subtitle {
+.section-subtitle-contact {
   font-size: 1.1rem !important;
-  color: #666 !important;
+  color: #666;
   max-width: 700px;
   margin: 0 auto !important;
   line-height: 1.6 !important;

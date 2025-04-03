@@ -65,8 +65,8 @@ const Header = () => {
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav">
-          <Link to="/" className="nav-link">Home</Link>
-          <a href="#about" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('about');}}>About Us</a>
+        <a href="#home" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('home');}}>Home</a>
+        <a href="#about" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('about');}}>About Us</a>
           <a href="#services" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('services');}}>Services</a>
           <a href="#why-choose-us" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('why-choose-us');}}>Why Choose Us</a>
           <a href="#schedule-meeting" className="nav-link" onClick={(e) => {e.preventDefault(); scrollToSection('schedule-meeting');}}>Schedule</a>

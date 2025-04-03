@@ -30,11 +30,11 @@ const Services = () => {
       title: 'In-Factory Quality Inspections',
       description: 'We provide on demand on site inspections, ensuring compliance with your quality standards.'
     },
-    {
-      icon: <FaFileContract size={36} />,
-      title: 'Legal & Shipment Paperwork',
-      description: 'We take care of all export documentation, compliance checks, and certifications, so your shipments move smoothly through international borders.'
-    },
+    // {
+    //   icon: <FaFileContract size={36} />,
+    //   title: 'Legal & Shipment Paperwork',
+    //   description: 'We take care of all export documentation, compliance checks, and certifications, so your shipments move smoothly through international borders.'
+    // },
     {
       icon: <FaShip size={36} />,
       title: 'Customs & Brokerage Services',
@@ -52,7 +52,7 @@ const Services = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title-services">Our Services</h2>
+          <h2 className="section-title">Our Services</h2>
           <p className="section-subtitle">
             Comprehensive solutions to streamline your manufacturing and sourcing needs
           </p>
@@ -67,14 +67,13 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 * index }}
+              whileHover={{ y: -10 }}
             >
-              <div className="service-icon">
-                {service.icon}
+              <div className="service-icon-wrapper">
+                <div className="service-icon">{service.icon}</div>
               </div>
               <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">
-                {service.description}
-              </p>
+              <p className="service-description">{service.description}</p>
             </motion.div>
           ))}
         </div>
@@ -84,9 +83,9 @@ const Services = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <a href="#contact" className="btn-primary service-button">
+          <a href="#contact" className="cta-button">
             Start Sourcing With Confidence
           </a>
         </motion.div>
@@ -95,4 +94,4 @@ const Services = () => {
   );
 };
 
-export default Services; 
+export default Services;

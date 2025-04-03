@@ -45,10 +45,10 @@ const WorldMap = () => {
       details: "Electronics & textiles manufacturing"
     },
     {
-      id: "philippines",
+      id: "China",
       name: "Manila",
-      label: "SourcingFalcon Philippines",
-      coordinates: [120.9842, 14.5995],
+      label: "SourcingFalcon China",
+      coordinates: [104.1954, 35.8617],
       type: "Regional Office",
       color: "#F59E0B", // Orange/Amber
       details: "Asia Pacific logistics center"

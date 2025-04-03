@@ -21,8 +21,8 @@ const ScheduleMeeting = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Streamline Your Machining Parts Sourcing</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title-meeting">Streamline Your Machining Parts Sourcing</h2>
+          <p className="section-subtitle-meeting">
             Schedule a free 30-minute consultation with our experts to discuss your machining parts requirements and discover how we can help you save costs
           </p>
         </motion.div>
@@ -39,7 +39,7 @@ const ScheduleMeeting = () => {
               <FaCalendarAlt size={36} />
             </div>
             <h3 className="card-title">Book Your Free Consultation</h3>
-            <p className="card-subtitle">Our sourcing experts will analyze your machining needs and connect you with verified suppliers in India, Vietnam, and the Philippines</p>
+            <p className="card-subtitle">Our sourcing experts will analyze your machining needs and connect you with verified suppliers in India, Vietnam, and the China</p>
           </div>
           
           {/* Simple Cal.com Integration */}

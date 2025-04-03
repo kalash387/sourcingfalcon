@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGlobeAmericas, FaShieldAlt, FaClock, FaCheckCircle, FaTools, FaRegListAlt, FaQuoteLeft } from 'react-icons/fa';
+import { FaGlobeAmericas, FaShieldAlt, FaClock, FaCheckCircle, FaTools, FaRegListAlt } from 'react-icons/fa';
 import './WhyChooseUs.css';
 
 const WhyChooseUs = () => {
@@ -47,74 +47,38 @@ const WhyChooseUs = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title-services">Why Choose SourcingFalcon?</h2>
-          <p className="section-subtitle">
-            Reliable Sourcing Without the Risk
-          </p>
-          <p className="section-description">
-            Navigating global sourcing can be overwhelming, especially with the uncertainty of online marketplaces. Many listings look promising but don't always reflect reality. We take the guesswork out of sourcing by connecting you with trusted and verified suppliers in India, Vietnam, and China—ensuring quality, reliability, and real cost savings.
-          </p>
-          <p className="section-description">
-            With our deep supplier relationships and on-ground third party inspections, you get more than just competitive pricing—you get total peace of mind.
-          </p>
+          <h2 className="section-title">Why Choose SourcingFalcon?</h2>
+          <p className="section-subtitle">Reliable Sourcing Without the Risk</p>
+          <div className="intro-text">
+            <p className="intro-paragraph">
+              Navigating global sourcing can be overwhelming, especially with the uncertainty of online marketplaces. Many listings look promising but don't always reflect reality. We take the guesswork out of sourcing by connecting you with trusted and verified suppliers in India, Vietnam, and China—ensuring quality, reliability, and real cost savings.
+            </p>
+            <p className="intro-paragraph">
+              With our deep supplier relationships and on-ground third party inspections, you get more than just competitive pricing—you get total peace of mind.
+            </p>
+          </div>
         </motion.div>
 
         <div className="features-grid">
           {differentiators.map((diff, index) => (
             <motion.div 
               key={index}
-              className="feature-item"
-              initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="feature-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 * index }}
+              whileHover={{ y: -8 }}
             >
-              <div className="feature-icon">
-                {diff.icon}
-              </div>
-              <div className="feature-content">
-                <h3 className="feature-title">{diff.title}</h3>
-                <p className="feature-description">
-                  {diff.description}
-                </p>
-              </div>
+              <div className="feature-icon">{diff.icon}</div>
+              <h3 className="feature-title">{diff.title}</h3>
+              <p className="feature-description">{diff.description}</p>
             </motion.div>
           ))}
         </div>
-
-        {/* Testimonial */}
-        <motion.div 
-          className="testimonial"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <div className="quote-icon">
-            <FaQuoteLeft size={40} />
-          </div>
-          <div className="testimonial-content">
-            <p className="testimonial-text">
-              "SourcingFalcon transformed our supply chain—fast, reliable, and hassle-free! 
-              Their team's expertise and technology platform made finding the right manufacturer 
-              incredibly simple, cutting our sourcing time in half."
-            </p>
-            <div className="testimonial-author">
-              <div className="author-avatar">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="2" className="avatar-icon">
-                  <path d="M13 16.24h9c0-1.7-.85-2.77-2-3.4.5-1.78-.48-3.43-2-3.62.15-1.7-.7-3.08-2-3.32v.1c-1-.63-2.16-.96-3.35-.96-1.1 0-2.17.25-3.1.71" />
-                </svg>
-              </div>
-              <div className="author-info">
-                <p className="author-name">Sarah Johnson</p>
-                <p className="author-title">CEO, TechGear Innovations</p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
 };
 
-export default WhyChooseUs; 
+export default WhyChooseUs;

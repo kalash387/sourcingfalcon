@@ -266,8 +266,8 @@ const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="section-title">Start Sourcing With Confidence</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title-contact">Start Sourcing With Confidence</h2>
+          <p className="section-subtitle-contact">
             Upload your drawings today and receive a response within 24 hours. Let's build a smarter, more efficient supply chain together.
           </p>
         </motion.div>
