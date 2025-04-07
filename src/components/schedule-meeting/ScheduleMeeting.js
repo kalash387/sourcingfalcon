@@ -38,7 +38,7 @@ const ScheduleMeeting = () => {
             <div className="calendar-icon">
               <FaCalendarAlt size={36} />
             </div>
-            <h3 className="card-title">Book Your Free Consultation</h3>
+            <h3 className="card-title">Let’s Grab a Coffee & Chat – It’s on Us! ☕</h3>
             <p className="card-subtitle">Our sourcing experts will analyze your machining needs and connect you with verified suppliers in India, Vietnam, and the China</p>
           </div>
           

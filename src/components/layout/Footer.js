@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaLinkedinIn, FaTwitter } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope, FaArrowRight, FaChevronUp } from 'react-icons/fa';
 import './Footer.css';
 
 // Custom falcon logo SVG (white version for dark footer)
-const tempLogo = (
+const FalconLogo = () => (
   <div className="logo-container">
     <div className="logo-circle">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.5" className="logo-svg">
@@ -33,18 +33,58 @@ const tempLogo = (
 
 const Footer = () => {
   const [email, setEmail] = useState('');
-
-  const handleNewsletterSubmit = (e) => {
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Here you would normally send the email to a server
-    console.log('Newsletter signup:', email);
-    alert('Thank you for subscribing to our newsletter!');
-    setEmail('');
+    if (email && !submitting) {
+      setSubmitting(true);
+      
+      try {
+        // Replace with your actual Formspree endpoint for newsletter signups
+        const response = await fetch("https://formspree.io/f/xyzebeqw", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email,
+            subject: "Newsletter Subscription",
+            source: "Newsletter Sign-up"
+          }),
+        });
+        
+        if (response.ok) {
+          setSubscribed(true);
+          setEmail('');
+          // Reset after 3 seconds
+          setTimeout(() => {
+            setSubscribed(false);
+          }, 3000);
+        } else {
+          console.error("Form submission error:", await response.text());
+          alert("There was an error subscribing. Please try again.");
+        }
+      } catch (error) {
+        console.error("Submission error:", error);
+        alert("There was an error subscribing. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   };
 
   return (
     <footer className="footer">
-      {/* SVG Definition for wave path */}
+      {/* Simple wave at top */}
       <svg width="0" height="0" style={{ position: 'absolute' }}>
         <defs>
           <clipPath id="wave-path">
@@ -54,104 +94,73 @@ const Footer = () => {
       </svg>
       
       <div className="container">
-        <div className="footer-grid">
-          {/* Logo and About */}
-          <div className="footer-col">
+        <div className="footer-main">
+          {/* Logo and brief description */}
+          <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              {tempLogo}
+              <FalconLogo />
             </Link>
-            <p className="footer-about-text">
-              Your trusted sourcing partner for machining parts, connecting buyers with verified suppliers
-              in India, Vietnam, and the China to simplify sourcing and amplify savings.
+            <p className="footer-tagline">
+              Your trusted sourcing partner connecting you with verified suppliers in India, Vietnam, and China.
             </p>
-            {/* <div className="social-links">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                <FaLinkedinIn size={20} />
+            <div className="social-links">
+              <a href="https://linkedin.com/company/sourcingfalcon" target="_blank" rel="noopener noreferrer" className="social-link">
+                <FaLinkedin size={20} />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                <FaTwitter size={20} />
-              </a>
-            </div> */}
+            </div>
           </div>
           
-          {/* Quick Links */}
-          <div className="footer-col">
-            <h3 className="footer-heading">Quick Links</h3>
-            <ul className="footer-links">
-  <li>
-    <a href="#home" className="footer-link">
-      Home
-    </a>
-  </li>
-  <li>
-    <a href="#about" className="footer-link">
-      About Us
-    </a>
-  </li>
-  <li>
-    <a href="#services" className="footer-link">
-      Services
-    </a>
-  </li>
-  <li>
-    <a href="#why-choose-us" className="footer-link">
-      Why Choose Us
-    </a>
-  </li>
-  <li>
-    <a href="#schedule-meeting" className="footer-link">
-      Schedule a Meeting
-    </a>
-  </li>
-  <li>
-    <a href="#contact" className="footer-link">
-      Contact
-    </a>
-  </li>
-</ul>
-          </div>
-          
-          {/* Newsletter */}
-          <div className="footer-col">
-            <h3 className="footer-heading">Stay Updated</h3>
-            <p className="newsletter-text">
-              Subscribe to our newsletter for the latest industry insights and company news.
-            </p>
-            <form onSubmit={handleNewsletterSubmit} className="newsletter-form">
-              <input 
-                type="email" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="Your email address" 
-                className="newsletter-input"
-              />
+          {/* Stay Updated Section */}
+          <div className="footer-stay-updated">
+            <h3 className="updated-heading">Stay Updated</h3>
+            <p className="updated-text">Get the latest sourcing insights and industry updates.</p>
+            
+            <form onSubmit={handleSubmit} className="subscribe-form">
+              <div className="form-input-container">
+                <FaEnvelope className="input-icon" />
+                <input 
+                  type="email" 
+                  placeholder="Your email" 
+                  className="subscribe-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  name="_replyto" // Formspree identifier
+                />
+                {/* Hidden Formspree fields */}
+                <input type="hidden" name="_subject" value="New newsletter subscription" />
+                <input type="hidden" name="_source" value="Newsletter form" />
+              </div>
               <button 
                 type="submit" 
-                className="newsletter-button"
+                className="subscribe-button"
+                disabled={submitting}
               >
-                Subscribe
+                {subscribed ? "Thank you!" : submitting ? "Subscribing..." : <>Subscribe <FaArrowRight className="btn-icon" /></>}
               </button>
             </form>
           </div>
         </div>
         
         {/* Divider */}
-        <div className="footer-divider"></div>
+        <div className="footer-divider">
+          <div className="divider-accent"></div>
+        </div>
         
-        {/* Copyright and Legal */}
+        {/* Copyright and minimal legal links */}
         <div className="footer-bottom">
-          <p className="copyright-text">&copy; 2025 SourcingFalcon. All rights reserved.</p>
+          <p className="copyright-text">&copy; {new Date().getFullYear()} SourcingFalcon. All rights reserved.</p>
           <div className="legal-links">
-            <Link to="/privacy-policy" className="legal-link">
-              Privacy Policy
-            </Link>
-            <Link to="/terms-of-service" className="legal-link">
-              Terms of Service
-            </Link>
+            <Link to="/privacy-policy" className="legal-link">Privacy</Link>
+            <Link to="/terms-of-service" className="legal-link">Terms</Link>
           </div>
         </div>
       </div>
+      
+      {/* Scroll to top button */}
+      <button onClick={scrollToTop} className="scroll-to-top">
+        <FaChevronUp />
+      </button>
     </footer>
   );
 };

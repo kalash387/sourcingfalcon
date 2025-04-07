@@ -78,7 +78,7 @@ const WorldMap = () => {
           transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
         >
           <div className="map-background"></div>
-          <div className="map-grid"></div>
+          {/* <div className="map-grid"></div> */}
           
           <div className="rsm-wrapper">
             <ComposableMap

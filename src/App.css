@@ -623,3 +623,23 @@ section:nth-child(even) {
   background: linear-gradient(to bottom, #1E40AF, #60A5FA);
 }
 
+/* Add these styles to ensure proper stacking */
+main {
+  position: relative;
+}
+
+main > section {
+  position: relative;
+  z-index: auto; /* Let each section manage its own stacking context */
+}
+
+/* Hero should only affect its own space */
+#home {
+  z-index: 1;
+}
+
+/* WorldMap should be independent */
+#world-map {
+  z-index: 2;
+}
+

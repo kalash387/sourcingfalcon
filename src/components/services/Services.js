@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaTools, FaFileInvoiceDollar, FaClipboardCheck, FaTruck, FaSearchLocation, FaFileContract, FaShip } from 'react-icons/fa';
+import { FaTools, FaFileInvoiceDollar, FaClipboardCheck, FaTruck, FaSearchLocation, FaFileContract, FaShip, FaArrowRight, FaInfoCircle } from 'react-icons/fa';
 import './Services.css';
 
 const Services = () => {
@@ -62,18 +62,31 @@ const Services = () => {
           {services.map((service, index) => (
             <motion.div 
               key={index}
-              className="service-card"
+              className="flip-card-container"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 * index }}
-              whileHover={{ y: -10 }}
             >
-              <div className="service-icon-wrapper">
-                <div className="service-icon">{service.icon}</div>
+              <div className="flip-card">
+                <div className="flip-card-inner">
+                  <div className="flip-card-front">
+                    <div className="service-icon">
+                      {service.icon}
+                    </div>
+                    <h3 className="service-title">{service.title}</h3>
+                    <div className="flip-indicator">
+                      <FaInfoCircle size={14} />
+                    </div>
+                  </div>
+                  <div className="flip-card-back">
+                    <div className="back-icon">{service.icon}</div>
+                    <h3 className="service-title back-title">{service.title}</h3>
+                    <div className="description-divider"></div>
+                    <p className="service-description">{service.description}</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.description}</p>
             </motion.div>
           ))}
         </div>

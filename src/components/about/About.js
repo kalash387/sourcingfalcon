@@ -1,24 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFeather, FaBullseye, FaShieldAlt } from 'react-icons/fa';
+import { FaCheck, FaMoneyBillWave, FaCogs } from 'react-icons/fa';
 import './About.css';
 
 const About = () => {
   const values = [
     {
-      icon: <FaFeather size={36} />,
-      title: 'Speed',
-      text: 'Fast sourcing with our global network, cutting procurement timelines by 50%'
+      icon: <FaCheck size={36} />,
+      title: 'Reliability',
+      text: 'Ensuring dependable sourcing services that clients can trust.'
     },
     {
-      icon: <FaBullseye size={36} />,
-      title: 'Precision',
-      text: 'Ensuring every detail meets your standards with meticulous quality control'
+      icon: <FaMoneyBillWave size={36} />,
+      title: 'Cost-Effectiveness',
+      text: 'Offering solutions that are economically advantageous without compromising on quality.'
     },
     {
-      icon: <FaShieldAlt size={36} />,
-      title: 'Strength',
-      text: 'Robust partnerships building resilient supply chains that withstand volatility'
+      icon: <FaCogs size={36} />,
+      title: 'Specialization in Machining Parts',
+      text: 'Focusing expertise on the procurement of machining components to meet specific client needs.'
     }
   ];
 

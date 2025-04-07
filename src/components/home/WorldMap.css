@@ -127,6 +127,7 @@
   position: relative;
   max-width: 1000px;
   height: 450px;
+  min-height: 450px;
   margin: 0 auto 3rem;
   border-radius: 12px;
   overflow: hidden;
@@ -441,4 +442,4 @@ path {
   .tooltip-content p {
     font-size: 0.7rem;
   }
-} 
+}

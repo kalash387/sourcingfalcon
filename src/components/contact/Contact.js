@@ -531,7 +531,7 @@ const Contact = () => {
                   <FaMapMarkerAlt size={20} />
                 </div>
                 <div>
-                  <h4 className="contact-item-title">Headquarters</h4>
+                  <h4 className="contact-item-title">Headquarter</h4>
                   <p className="contact-address">
                     Toronto, Canada
                   </p>

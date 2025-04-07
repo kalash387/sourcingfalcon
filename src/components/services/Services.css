@@ -52,62 +52,228 @@
   padding: 0 1rem;
 }
 
-.service-card {
-  background: rgba(255, 255, 255, 0.05);
+/* Flip Card Container */
+.flip-card-container {
+  perspective: 1500px;
+  height: 320px;
+  width: 100%;
+}
+
+/* The flip card itself */
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+/* The inner container to create the flip effect */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   border-radius: 16px;
-  padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Flip the card on hover */
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Position the front and back sides */
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 2rem;
+  overflow: hidden;
 }
 
-.service-card:hover {
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-}
-
-.service-icon-wrapper {
+/* Style the front side */
+.flip-card-front {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: white;
   position: relative;
-  margin-bottom: 1.5rem;
 }
 
+.flip-card-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* Style the back side */
+.flip-card-back {
+  background: rgba(30, 64, 175, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: white;
+  transform: rotateY(180deg);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+
+.flip-card-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(79, 70, 229, 0.15) 0%, transparent 50%);
+  z-index: -1;
+}
+
+/* Back icon styling */
+.back-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(96, 165, 250, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+/* Description divider */
+.description-divider {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.3), rgba(96, 165, 250, 0.8), rgba(96, 165, 250, 0.3));
+  margin: 15px 0;
+  border-radius: 2px;
+}
+
+/* Icon Styling */
 .service-icon {
-  width: 70px;
-  height: 70px;
+  width: 80px;
+  height: 80px;
   background: rgba(96, 165, 250, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #60A5FA;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
   transition: all 0.3s ease;
+  border: 1px solid rgba(96, 165, 250, 0.2);
 }
 
-.service-card:hover .service-icon {
-  background: #60A5FA;
-  color: #fff;
-  transform: scale(1.1);
+.service-icon::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(96, 165, 250, 0.3);
+  animation: spin 10s linear infinite;
+  pointer-events: none;
 }
 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Title Styling */
 .service-title {
   font-size: 1.5rem;
   font-weight: 600;
   color: #fff;
   margin-bottom: 1rem;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
+.back-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.back-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.3), rgba(96, 165, 250, 0.8), rgba(96, 165, 250, 0.3));
+}
+
+/* Description Text */
 .service-description {
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.9);
   line-height: 1.6;
   text-align: center;
-  flex-grow: 1;
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
 }
 
-/* CTA */
+/* Flip indicator */
+.flip-indicator {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60A5FA;
+  animation: pulseIndicator 2s infinite;
+  z-index: 5;
+}
+
+@keyframes pulseIndicator {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* CTA Button */
 .services-cta {
   text-align: center;
   margin-top: 4rem;
@@ -130,7 +296,7 @@
   box-shadow: 0 10px 20px rgba(96, 165, 250, 0.3);
 }
 
-/* Responsive */
+/* Responsive media queries */
 @media (max-width: 1024px) {
   .services-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -149,8 +315,12 @@
   .section-subtitle {
     font-size: 1rem;
   }
+  
+  .flip-card-container {
+    height: 300px;
+  }
 
-  .service-card {
+  .flip-card-front, .flip-card-back {
     padding: 1.5rem;
   }
 
