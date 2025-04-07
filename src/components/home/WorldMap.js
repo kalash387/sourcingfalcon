@@ -208,8 +208,8 @@ const WorldMap = () => {
             className="stat-item"
             whileHover={{ y: -8 }}
           >
-            <div className="stat-number">100+</div>
-            <div className="stat-label">Partner Factories</div>
+            <div className="stat-number">21+</div>
+            <div className="stat-label">Trusted Suppliers</div>
           </motion.div>
         </motion.div>
       </div>
