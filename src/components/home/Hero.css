@@ -139,6 +139,7 @@
 }
 
 .hero-section .container {
+  top: 40px;
   position: relative;
   z-index: 15;
   display: grid;
