@@ -235,8 +235,7 @@ const Hero = () => {
             className="hero-subtitle"
             variants={itemVariants}
           >
-            Connecting you with trusted suppliers in India, Vietnam, and China.
-            Get quality machining parts at competitive prices.
+            Your trusted CNC machining shop based in the US, Canada, India, Vietnam, and China.
           </motion.p>
 
           <motion.div
