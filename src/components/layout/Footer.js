@@ -101,8 +101,7 @@ const Footer = () => {
               <FalconLogo />
             </Link>
             <p className="footer-tagline">
-              Your trusted sourcing partner connecting you with verified suppliers in India, Vietnam, and China.
-            </p>
+            Connecting buyers with trusted suppliers across India, Vietnam, and China</p>
             <div className="social-links">
               <a href="https://linkedin.com/company/sourcingfalcon" target="_blank" rel="noopener noreferrer" className="social-link">
                 <FaLinkedin size={20} />

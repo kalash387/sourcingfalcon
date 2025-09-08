@@ -102,7 +102,7 @@ const WhyChooseUs = () => {
               <div className="step-number">02</div>
               <h3 className="step-title">Our Solution</h3>
               <p className="step-description">
-                We take the guesswork out of sourcing by connecting you with trusted and verified suppliers in key manufacturing regions—ensuring quality, reliability, and real cost savings.
+              We simplify sourcing by managing your machining parts from start to finish, ensuring quality, reliability, and cost savings every step of the way.
               </p>
               
               <div className="countries-list">

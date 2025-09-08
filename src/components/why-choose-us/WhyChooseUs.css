@@ -598,6 +598,11 @@
   animation: bounce 2s infinite;
 }
 
+/* Hide journey arrow for solution step */
+.solution-step .journey-arrow {
+  display: none;
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50% { transform: translateX(-50%) translateY(-10px); }
@@ -1062,10 +1067,10 @@
 .countries-list {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 1rem;
   margin: 0 auto 2rem;
-  max-width: 500px;
+  max-width: 100%;
 }
 
 .country-tag {
@@ -1097,10 +1102,13 @@
 @media (max-width: 600px) {
   .countries-list {
     gap: 0.8rem;
+    justify-content: flex-start;
+    padding: 0 1rem;
   }
   
   .country-tag {
     padding: 0.5rem 1rem;
     font-size: 1rem;
+    flex-shrink: 0;
   }
 }

@@ -67,7 +67,7 @@ const WorldMap = () => {
         >
           <h2 className="section-title-services">Global Network</h2>
           <div className="title-underline"></div>
-          <p className="section-subtitle">Strategic locations providing comprehensive solutions worldwide</p>
+          <p className="section-subtitle">Engineering office located globally</p>
         </motion.div>
 
         <motion.div 
