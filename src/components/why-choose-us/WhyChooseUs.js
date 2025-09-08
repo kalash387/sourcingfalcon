@@ -48,7 +48,9 @@ const WhyChooseUs = () => {
   const countries = [
     { name: "India", icon: <FaMapMarkerAlt /> },
     { name: "Vietnam", icon: <FaMapMarkerAlt /> },
-    { name: "China", icon: <FaMapMarkerAlt /> }
+    { name: "China", icon: <FaMapMarkerAlt /> },
+    { name: "USA", icon: <FaMapMarkerAlt /> },
+    { name: "Canada", icon: <FaMapMarkerAlt /> }
   ];
 
   return (
